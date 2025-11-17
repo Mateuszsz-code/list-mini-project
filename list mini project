@@ -1,0 +1,161 @@
+from random import randint
+import time 
+import os 
+
+enchant = ["Fire", "Ice", "Lightning", "Earth", "Wind"]
+Player = [250,randint(25,50),randint(15,30),100]  # HP, Atak, leczenie, money
+while Player[0] > 0:
+    Boss = [150,randint(20,40),randint(50,150)]  # HP, Atak, money
+    CaveBoss = [225,randint(30,60),randint(100,300)]  # HP, Atak, money
+    TownBoss = [300,randint(40,80),randint(200,500)]  # HP, Atak, money
+    Hades = [400,randint(50,100),randint(500,1000)]  # HP, Atak, money
+    print("""\t a - idz do lasu \n \t b - idz do jaskini c - idz do miasta d - idz do sklepu e - idz do hadesu f - zakoncz gre""")
+    print(f"\tPlayer: hp: {Player[0]} atak: {Player[1]} leczenie: {Player[2]} money: {Player[3]}")
+    inp = input("gdzie chcesz iść: ")
+    if inp == "a":
+        print("Walka w lesie! Spotkales Bossa!")
+        while True:
+            if Player[0] < 0:
+                print("UMARLES")
+                break
+            if Boss[0] < 0:
+                print(f"Brawo zdobyles {Boss[2]} zlotych")
+                Player[3] += Boss[2]
+                break
+            print(f"\tPlayer: hp: {Player[0]} atak: {Player[1]} leczenie: {Player[2]} money: {Player[3]}")
+            print(f"\tBoss: hp: {Boss[0]} atak: {Boss[1]} money: {Boss[2]}  ")
+            print("\ta - atak \tb - enchant \tc - leczenie")
+            inp = input("co robisz: ")
+            if inp == "a":
+                Boss[0] -= Player[1]
+                Player[0] -= Boss[1]
+            if inp == "b":
+                e = enchant[randint(0,4)]
+                print(f"Twoj atak zostanie wzmocniony o {e}!")
+                Player[1] += randint(5,10)
+                Player[0] -= randint(10,30)
+            if inp == "c":
+                Player[0] += Player[2]
+                Player[0] -= Boss[1]
+    elif inp == "b":
+        print("Walka w jaskini! Spotkales CaveBoss!")
+        while True:
+            if Player[0] < 0:
+                print("UMARLES")
+                break
+            if CaveBoss[0] < 0:
+                print(f"Brawo zdobyles {CaveBoss[2]} zlotych")
+                Player[3] += CaveBoss[2]
+                break
+            print(f"\tPlayer: hp: {Player[0]} atak: {Player[1]} leczenie: {Player[2]} money: {Player[3]}")
+            print(f"\tCaveBoss: hp: {CaveBoss[0]} atak: {CaveBoss[1]} money: {CaveBoss[2]}  ")
+            print("\ta - atak \tb - enchant \tc - leczenie")
+            inp = input("co robisz: ")
+            if inp == "a":
+                CaveBoss[0] -= Player[1]
+                Player[0] -= CaveBoss[1]
+            if inp == "b":
+                e = enchant[randint(0,4)]
+                print(f"Twoj atak zostanie wzmocniony o {e}!")
+                Player[1] += randint(5,10)
+                Player[0] -= CaveBoss[1]
+            if inp == "c":
+                Player[0] += Player[2]
+                Player[0] -= CaveBoss[1]
+    elif inp == "c":
+        print("Witamy w mieście!")
+        print("Spotkales TownBoss!")
+        while True:
+            if Player[0] < 0:
+                print("UMARLES")
+                break
+            if TownBoss[0] < 0:
+                print(f"Brawo zdobyles {TownBoss[2]} zlotych")
+                Player[3] += TownBoss[2]
+                break
+            print(f"\tPlayer: hp: {Player[0]} atak: {Player[1]} leczenie: {Player[2]} money: {Player[3]}")
+            print(f"\tTownBoss: hp: {TownBoss[0]} atak: {TownBoss[1]} money: {TownBoss[2]}  ")
+            print("\ta - atak \tb - enchant \tc - leczenie")
+            inp = input("co robisz: ")
+            if inp == "a":
+                TownBoss[0] -= Player[1]
+                Player[0] -= TownBoss[1]
+            if inp == "b":
+                e = enchant[randint(0,4)]
+                print(f"Twoj atak zostanie wzmocniony o {e}!")
+                Player[1] += randint(5,15)
+                Player[0] -= TownBoss[1]
+            if inp == "c":
+                Player[0] += Player[2]
+                Player[0] -= TownBoss[1]
+    elif inp == "d":
+        print("Witamy w sklepie! Twoj bilans wynosi:", Player[3], "zlotych")
+        print("1. Zwieksz atak od 10-15 za 100 zlotych")
+        print("2. Zwieksz leczenie o 15 za 100 zlotych")
+        print("3. Ulecz sie do poczotkwowego hp za 50 zlotych")
+        print("4. Dodaj swoje hp o 50 za 75 zlotych")
+        inp = input("co chcesz kupic: ")
+        if inp == "1":
+            if Player[3] >= 100:
+                Player[1] += randint(10,15)
+                Player[3] -= 100
+                print("Udanych zakupow!")
+            else:
+                print("Nie masz tyle zlotych!")
+        elif inp == "2":
+            if Player[3] >= 100:
+                Player[2] += 5
+                Player[3] -= 100
+                print("Udanych zakupow!")
+            else:
+                print("Nie masz tyle zlotych!")
+        elif inp == "3":
+            if Player[3] >= 50:
+                Player[0] = 250
+                Player[3] -= 50
+                print("Udanych zakupow!")
+            else:
+                print("Nie masz tyle zlotych!")
+        elif inp == "4":
+            if Player[3] >= 50:
+                Player[0] += 50
+                Player[3] -= 50
+                print("Udanych zakupow!")
+            else:
+                print("Nie masz tyle zlotych!")
+        else:
+            print("Nie ma takiego produktu!")
+    elif inp == "e":
+        print("Witamy w hadesie! Tu nie ma ucieczki!")
+        print("Spotkales Hadesa!")
+        Hades = [400,randint(50,100),randint(500,1000)]  # HP, Atak, money
+        while True:
+            if Player[0] < 0:
+                print("UMARLES")
+                break
+            if Hades[0] < 0:
+                print(f"Brawo przeszedles grę i zdobyles {Hades[2]} zlotych")
+                Player[3] += Hades[2]
+                break
+            os.system('Clear')
+            print(f"\tPlayer: hp: {Player[0]} atak: {Player[ 1]} leczenie: {Player[2]} money: {Player[3]}")
+            print(f"\tHades: hp: {Hades[0]} atak: {Hades[1]} money: {Hades[2]}  ")
+            print("\ta - atak \tb - enchant \tc - leczenie")
+            inp = input("co robisz: ")
+            if inp == "a":
+                Hades[0] -= Player[1]
+                Player[0] -= Hades[1]
+            if inp == "b":
+                e = enchant[randint(0,4)]
+                print(f"Twoj atak zostanie wzmocniony o {e}!")
+                Player[1] += randint(20,40)
+                Player[0] -= Hades[1]
+            if inp == "c":
+                Player[0] += Player[2]
+                Player[0] -= Hades[1]
+    elif inp == "f":
+        print(f"Koniec gry! Dziekuje za gre! wygrales  {Player[3]} zlotych!")
+        break
+        
+time.sleep(0,5)                         
+os.system('Error 404')
